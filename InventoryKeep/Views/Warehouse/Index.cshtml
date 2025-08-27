@@ -1,0 +1,51 @@
+@model List<InventoryKeep.Controllers.WarehouseDto>
+
+@{
+    ViewData["Title"] = "Warehouses";
+}
+
+<h2>Warehouses</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Warehouse</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location ID</th>
+            <th>Racks</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var warehouse in Model)
+        {
+            <tr>
+                <td>@warehouse.Name</td>
+                <td>@warehouse.LocationId</td>
+                <td>
+                    @if (warehouse.Racks != null && warehouse.Racks.Count > 0)
+                    {
+                        <ul>
+                        @foreach (var rack in warehouse.Racks)
+                        {
+                            <li>@rack.Name (@rack.ShelfName ?? "-")
+                                <a asp-action="EditRack" asp-route-rackId="@rack.RackId" asp-route-warehouseId="@warehouse.WarehouseId" class="btn btn-sm btn-warning">Edit</a>
+                                <a asp-action="DeleteRack" asp-route-rackId="@rack.RackId" asp-route-warehouseId="@warehouse.WarehouseId" class="btn btn-sm btn-danger">Delete</a>
+                            </li>
+                        }
+                        </ul>
+                    }
+                    <a asp-action="AddRack" asp-route-warehouseId="@warehouse.WarehouseId" class="btn btn-sm btn-primary">Add Rack</a>
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@warehouse.WarehouseId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@warehouse.WarehouseId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@warehouse.WarehouseId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

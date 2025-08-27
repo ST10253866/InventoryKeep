@@ -1,0 +1,21 @@
+@model InventoryKeep.Controllers.UpdateRackDto
+@{
+    ViewData["Title"] = "Edit Rack";
+    int rackId = ViewBag.RackId;
+}
+
+<h2>Edit Rack</h2>
+
+<form asp-action="EditRack" method="post">
+    <input type="hidden" name="rackId" value="@rackId" />
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control"/>
+    </div>
+    <div class="form-group">
+        <label asp-for="ShelfName"></label>
+        <input asp-for="ShelfName" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Cancel</a>
+</form>

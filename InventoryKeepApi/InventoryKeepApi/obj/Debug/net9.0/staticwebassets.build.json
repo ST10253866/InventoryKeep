@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "G4AEv/pqC6oEni1ZLbUjz153+FOMP3o29CqK9y4t7WI=",
+  "Source": "InventoryKeepApi",
+  "BasePath": "_content/InventoryKeepApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

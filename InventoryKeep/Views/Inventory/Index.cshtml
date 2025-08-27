@@ -1,0 +1,41 @@
+@model List<InventoryKeep.Controllers.InventoryDto>
+
+@{
+    ViewData["Title"] = "Inventory";
+}
+
+<h2>Inventory</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Inventory</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Rack</th>
+            <th>Shelf</th>
+            <th>Warehouse</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Quantity</td>
+                <td>@item.RackName</td>
+                <td>@item.ShelfName</td>
+                <td>@item.WarehouseName</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.InventoryId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.InventoryId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+         <a asp-action="ExportToExcel" class="btn btn-success">Export to Excel</a>
+    </tbody>
+</table>

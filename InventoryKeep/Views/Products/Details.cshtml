@@ -1,0 +1,25 @@
+@model InventoryKeep.Controllers.ProductDto
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<h2>Product Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.Name</h4>
+        <p><strong>Product Number:</strong> @Model.ProductNumber</p>
+        <p><strong>Make:</strong> @Model.Make</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Company ID:</strong> @Model.CompanyId</p>
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid" alt="Product Image" />
+        }
+    </div>
+</div>
+
+<p>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Back to List</a>
+</p>

@@ -1,0 +1,108 @@
+@model InventoryKeep.Controllers.CreateProductWithInventoryDto
+
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h2>Add Product</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Company:</label>
+        <select asp-for="CompanyId" asp-items="ViewBag.Companies" class="form-control" required>
+            <option value="">-- Select Company --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Product Number:</label>
+        <input asp-for="ProductNumber" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Name:</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Make:</label>
+        <input asp-for="Make" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Description:</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Inventory Rack ID:</label>
+        <input asp-for="RackId" type="number" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Quantity:</label>
+        <input asp-for="Quantity" type="number" class="form-control" value="0" />
+    </div>
+
+    <div class="mb-3">
+        <label>Image:</label>
+        <input type="file" id="fileUpload" class="form-control" />
+        <input type="hidden" asp-for="ImageUrl" id="imageUrl" />
+        <small class="form-text text-muted">Image will be uploaded to Cloudinary automatically.</small>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Product</button>
+</form>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <script>
+        const fileInput = document.getElementById('fileUpload');
+        const imageUrlInput = document.getElementById('imageUrl');
+
+        fileInput.addEventListener('change', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            try {
+                // 1️⃣ Request a signed signature from your API
+                const sigResponse = await axios.post('http://localhost:5258/api/Files/GenerateSignature', { folder: 'products' });
+                const { signature, apiKey, timestamp, folder } = sigResponse.data;
+
+                // 2️⃣ Prepare form data for Cloudinary
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('api_key', apiKey);
+                formData.append('timestamp', timestamp);
+                formData.append('signature', signature);
+                formData.append('folder', folder);
+
+                console.log('Signature response:', sigResponse.data);
+
+                // 3️⃣ Upload directly to Cloudinary
+                const cloudName = 'dy2tibgvg'; // match your config
+                const url = `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`;
+
+                const cloudResponse = await axios.post(url, formData, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+
+                // 4️⃣ Set the hidden field to the secure URL
+                imageUrlInput.value = cloudResponse.data.secure_url;
+                alert("Image uploaded successfully!");
+            } catch (err) {
+                console.error(err);
+                alert("Failed to upload image.");
+            }
+        });
+    </script>
+}
